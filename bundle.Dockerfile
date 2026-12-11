@@ -2,7 +2,7 @@ FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS b
 WORKDIR /go/src/github.com/openshift/cli-manager-operator
 COPY . .
 
-ARG OPERAND_IMAGE=registry.redhat.io/cli-manager/cli-manager-rhel9@sha256:8777f9e9d3308c9d9c848b0742afb8672dc49fca16dd65b24a1455551bd1b65d
+ARG OPERAND_IMAGE=registry.redhat.io/cli-manager/cli-manager-rhel9@sha256:cc358d3c28f883617f358f26ab16529ace678150fa17af69a095eee353fab627
 ARG REPLACED_OPERAND_IMG=quay.io/openshift/origin-cli-manager:latest
 
 # Replace the operand image in deploy/07_deployment.yaml with the one specified by the OPERAND_IMAGE build argument.
