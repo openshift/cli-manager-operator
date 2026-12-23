@@ -12,7 +12,7 @@ COPY --from=builder /go/src/github.com/openshift/cli-manager-operator/LICENSE /l
 
 LABEL com.redhat.component="CLI Manager"
 LABEL description="The CLI Manager is a comprehensive tool designed to simplify the management of OpenShift CLI plugins within the OpenShift environment. Modeled after the popular krew plugin manager, it offers seamless integration, easy installation, and efficient handling of a wide array of plugins, enhancing your OpenShift command-line experience."
-LABEL name="cli-manager-operator"
+LABEL name="cli-manager/cli-manager-rhel9-operator"
 LABEL summary="The CLI Manager is a comprehensive tool designed to simplify the management of OpenShift CLI plugins within the OpenShift environment. Modeled after the popular krew plugin manager, it offers seamless integration, easy installation, and efficient handling of a wide array of plugins, enhancing your OpenShift command-line experience."
 LABEL cpe="cpe:/a:redhat:cli_manager_operator:0.2::el9"
 LABEL release="0.2.0"
