@@ -1,16 +1,19 @@
 ---
-apiVersion: operator.openshift.io/v1alpha1
+apiVersion: config.openshift.io/v1
 kind: ImageDigestMirrorSet
 metadata:
-  name: example-mirror-set
+  name: cli-manager-operator-mirror-set
 spec:
   imageDigestMirrors:
     - mirrors:
+        - quay.io/redhat-user-workloads/clio-wrklds-pipeline-tenant/cli-manager-operator-0-3/cli-manager-operator-bundle-0-3
         - quay.io/redhat-user-workloads/clio-wrklds-pipeline-tenant/cli-manager-operator-main/cli-manager-operator-bundle-main
       source: registry.redhat.io/cli-manager/cli-manager-operator-bundle
     - mirrors:
+        - quay.io/redhat-user-workloads/clio-wrklds-pipeline-tenant/cli-manager-operator-0-3/cli-manager-operator-0-3
         - quay.io/redhat-user-workloads/clio-wrklds-pipeline-tenant/cli-manager-operator-main/cli-manager-operator-main
       source: registry.redhat.io/cli-manager/cli-manager-rhel9-operator
     - mirrors:
+        - quay.io/redhat-user-workloads/clio-wrklds-pipeline-tenant/cli-manager-operator-0-3/cli-manager-0-3
         - quay.io/redhat-user-workloads/clio-wrklds-pipeline-tenant/cli-manager-operator-main/cli-manager-main
       source: registry.redhat.io/cli-manager/cli-manager-rhel9
