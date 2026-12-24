@@ -1,15 +1,15 @@
-FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_9_1.25 as builder
+FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS builder
 WORKDIR /go/src/github.com/openshift/cli-manager-operator
 COPY . .
 
-ARG OPERAND_IMAGE=registry.redhat.io/cli-manager/cli-manager-rhel9@sha256:1c0c972d36490ec5ff2a71feba0fb47be255b0e9d131d95110fa7ca9fdb6cb30
+ARG OPERAND_IMAGE=registry.redhat.io/cli-manager/cli-manager-rhel9@sha256:59515fddb6481b58d84f18632bc6a37630b20ed4fbcb2b25436e01c1e5ceb04b
 ARG REPLACED_OPERAND_IMG=quay.io/openshift/origin-cli-manager:latest
 
 # Replace the operand image in deploy/07_deployment.yaml with the one specified by the OPERAND_IMAGE build argument.
 RUN hack/replace-image.sh deploy $REPLACED_OPERAND_IMG $OPERAND_IMAGE
 RUN hack/replace-image.sh manifests $REPLACED_OPERAND_IMG $OPERAND_IMAGE
 
-ARG OPERATOR_IMAGE=registry.redhat.io/cli-manager/cli-manager-rhel9-operator@sha256:5d5c57f0c47b3fa3e1adb8ebec48e6d0cf77c2430b4dfad39950f4aa1f48ddb9
+ARG OPERATOR_IMAGE=registry.redhat.io/cli-manager/cli-manager-rhel9-operator@sha256:c358c363d64a3105d2327ecd7f408de5ae9c35d14e7e9c0e1722e292c07e78cf
 ARG REPLACED_OPERATOR_IMG=quay.io/openshift/origin-cli-manager-operator:latest
 
 # Replace the operand image in deploy/07_deployment.yaml with the one specified by the OPERATOR_IMAGE build argument.
@@ -38,10 +38,10 @@ COPY --from=builder /go/src/github.com/openshift/cli-manager-operator/licenses /
 LABEL com.redhat.component="CLI Manager"
 LABEL description="The CLI Manager is a comprehensive tool designed to simplify the management of OpenShift CLI plugins within the OpenShift environment. Modeled after the popular krew plugin manager, it offers seamless integration, easy installation, and efficient handling of a wide array of plugins, enhancing your OpenShift command-line experience."
 LABEL distribution-scope="public"
-LABEL cpe="cpe:/a:redhat:cli_manager_operator:0.2::el9"
+LABEL cpe="cpe:/a:redhat:cli_manager_operator:0.3::el9"
 LABEL name="cli-manager-operator-bundle"
-LABEL release="0.2.0"
-LABEL version="0.2.0"
+LABEL release="0.3.0"
+LABEL version="0.3.0"
 LABEL url="https://github.com/openshift/cli-manager-operator"
 LABEL vendor="Red Hat, Inc."
 LABEL summary="The CLI Manager is a comprehensive tool designed to simplify the management of OpenShift CLI plugins within the OpenShift environment. Modeled after the popular krew plugin manager, it offers seamless integration, easy installation, and efficient handling of a wide array of plugins, enhancing your OpenShift command-line experience."
